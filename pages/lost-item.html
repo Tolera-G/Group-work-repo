@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Lost Item | FindIt Campus</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/lost-item.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">FindIt Campus</a>
+            <a href="../index.html" class="back-link">Home</a>
+        </div>
+    </nav>
+
+    <section class="lost-hero">
+        <div class="container">
+            <h1>Report a Lost Item</h1>
+            <p>
+                Lost something on campus? Report your item here
+                and help others identify and return it.
+            </p>
+        </div>
+    </section>
+
+    <section class="report-section">
+        <div class="report-container">
+
+            <h2>Lost Item Information</h2>
+            <p class="form-description">
+                Please fill in the details of the item you lost.
+            </p>
+
+            <form id="lostItemForm">
+
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName"
+                        placeholder="Enter item name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Item Category</label>
+                    <select id="category" required>
+                        <option value="">Choose a category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books and Documents">Books and Documents</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Item Description</label>
+                    <textarea id="description" rows="4"
+                        placeholder="Describe your lost item..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location Lost</label>
+                    <input type="text" id="location"
+                        placeholder="Where did you lose it?"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lostDate">Date Lost</label>
+                    <input type="date" id="lostDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemImage">Item Image (Optional)</label>
+                    <input type="file" id="itemImage" accept="image/*">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Lost Item
+                </button>
+
+            </form>
+
+            <p id="successMessage" class="success-message"></p>
+
+        </div>
+    </section>
+
+    <section class="items-section">
+        <div class="container">
+            <h2>Reported Lost Items</h2>
+
+            <div id="lostItemsList" class="items-grid">
+                <p>No lost items have been reported yet.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="lost-footer">
+        <p>&copy; 2026 FindIt Campus. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/lost-item.js"></script>
+</body>
+</html>
