@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item | FindIt Campus</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/found-items.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="../index.html">FindIt Campus</a>
+            <a href="../index.html">Home</a>
+            <a href="found-items.html">Report Found Item</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="found-item-section">
+            <h1>Found Something?</h1>
+            <p>Help someone recover their lost belongings by reporting the item.</p>
+
+            <form id="foundItemForm">
+
+                <label for="itemName">Item Name</label>
+                <input type="text" id="itemName" required
+                       placeholder="e.g. Student ID Card">
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select a category</option>
+                    <option>Electronics</option>
+                    <option>Documents</option>
+                    <option>Books and Stationery</option>
+                    <option>Clothing</option>
+                    <option>Personal Items</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="description">Description</label>
+                <textarea id="description" required
+                          placeholder="Describe the item..."></textarea>
+
+                <label for="location">Location Found</label>
+                <input type="text" id="location" required
+                       placeholder="e.g. Library">
+
+                <label for="dateFound">Date Found</label>
+                <input type="date" id="dateFound" required>
+
+                <label for="itemImage">Upload Item Picture</label>
+                <input type="file" id="itemImage"
+                       accept="image/*" required>
+
+                <div id="imagePreview"></div>
+
+                <button type="submit">Submit Found Item</button>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="../js/found-items.js"></script>
+</body>
+</html>
