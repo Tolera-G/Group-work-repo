@@ -1,0 +1,83 @@
+
+/* Found Item Management */
+
+.found-item-section {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.found-item-section h1 {
+    font-size: 2rem;
+    color: #183b35;
+    margin-bottom: 10px;
+}
+
+.found-item-section p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+#foundItemForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#foundItemForm label {
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+
+#foundItemForm input,
+#foundItemForm select,
+#foundItemForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+    background: #fafafa;
+}
+
+#foundItemForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#foundItemForm input:focus,
+#foundItemForm select:focus,
+#foundItemForm textarea:focus {
+    outline: none;
+    border-color: #247a68;
+    box-shadow: 0 0 0 3px rgba(36, 122, 104, 0.12);
+}
+
+#foundItemForm button {
+    margin-top: 20px;
+    padding: 14px;
+    background: #247a68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#foundItemForm button:hover {
+    background: #185b4d;
+}
+
+#imagePreview img {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-top: 10px;
+}
