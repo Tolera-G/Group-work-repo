@@ -237,6 +237,23 @@ footer {
     font-size: 14px;
 }
 
+
+.home-search-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.home-search-btn:hover {
+  background: #1d4ed8;
+}
+
+
+
 /* =========================
    9. RESPONSIVE DESIGN
 ========================= */
