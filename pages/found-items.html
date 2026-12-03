@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item | FindIt Campus</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/found-item.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">FindIt Campus</a>
+            <a href="../index.html" class="back-link">Home</a>
+        </div>
+    </nav>
+
+    <section class="found-hero">
+        <div class="container">
+            <h1>Report a Found Item</h1>
+            <p>
+                Found something on campus? Report your item here
+                and help return it to its owner.
+            </p>
+        </div>
+    </section>
+
+    <section class="report-section">
+        <div class="report-container">
+
+            <h2>Found Item Information</h2>
+            <p class="form-description">
+                Please fill in the details of the item you found.
+            </p>
+
+            <form id="foundItemForm">
+
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" required
+                        placeholder="e.g. Student ID Card">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Item Category</label>
+                    <select id="category" required>
+                        <option value="">Choose a category</option>
+                        <option>Electronics</option>
+                        <option>Documents</option>
+                        <option>Books and Stationery</option>
+                        <option>Clothing</option>
+                        <option>Personal Items</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Item Description</label>
+                    <textarea id="description" rows="4" required
+                        placeholder="Describe the found item..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location Found</label>
+                    <input type="text" id="location" required
+                        placeholder="Where did you find it?">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateFound">Date Found</label>
+                    <input type="date" id="dateFound" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemImage">Item Image</label>
+                    <input type="file" id="itemImage"
+                        accept="image/*" required>
+                    <div id="imagePreview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Found Item
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <footer class="found-footer">
+        <p>&copy; 2026 FindIt Campus. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/found-items.js"></script>
+</body>
+</html>
