@@ -69,3 +69,43 @@ h2 {
 .reset-btn:hover {
   background: #eff5ff;
 }
+.results-section {
+  max-width: 600px;
+  margin: 30px auto 0;
+}
+
+.results-section h3 {
+  color: #14214d;
+  margin-bottom: 12px;
+}
+
+.item-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.item-card h4 {
+  color: #14214d;
+  margin-bottom: 4px;
+}
+
+.item-card p {
+  color: #4b5671;
+  margin-bottom: 10px;
+}
+
+.view-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.view-btn:hover {
+  background: #1d4ed8;
+}
