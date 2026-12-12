@@ -55,3 +55,4 @@ if (registerForm) {
         }, 1500);
     });
 }
+
