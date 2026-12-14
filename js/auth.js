@@ -55,4 +55,41 @@ if (registerForm) {
         }, 1500);
     });
 }
+function getCurrentUser() {
+    const data = localStorage.getItem("currentUser");
+    return data ? JSON.parse(data) : null;
+}
+const loginForm = document.getElementById("loginForm");
 
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        const users = getUsers();
+
+        const user = users.find(function (u) {
+            return u.email === email && u.password === password;
+        });
+
+        if (!user) {
+            showMessage("Incorrect email or password.", "error");
+            return;
+        }
+
+        localStorage.setItem("currentUser", JSON.stringify({
+            id: user.id,
+            fullName: user.fullName,
+            studentId: user.studentId,
+            email: user.email
+        }));
+
+        showMessage("Login successful! Redirecting...", "success");
+
+        setTimeout(function () {
+            window.location.href = "../index.html";
+        }, 1000);
+    });
+}
