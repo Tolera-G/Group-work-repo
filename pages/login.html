@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FindIt Campus</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">FindIt Campus</a>
+            <a href="../index.html" class="back-link">Home</a>
+        </div>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-card">
+            <h1>Welcome back</h1>
+            <p class="auth-description">
+                Login to report items and submit claims.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="auth-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="auth-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Login</button>
+            </form>
+
+            <p id="authMessage" class="auth-message"></p>
+
+            <p class="auth-switch">
+                New here? <a href="get-started.html">Create an account</a>
+            </p>
+        </div>
+    </section>
+
+    <footer class="auth-footer">
+        <p>&copy; 2026 FindIt Campus. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/auth.js" defer></script>
+</body>
+</html>
