@@ -136,3 +136,14 @@ h2 {
   font-weight: bold;
   cursor: pointer;
 }
+h2 {
+  text-align: center;
+  color: #14214d;
+  margin-bottom: 10px;
+}
+
+.claim-intro {
+  text-align: center;
+  color: #4b5671;
+  margin-bottom: 24px;
+}
