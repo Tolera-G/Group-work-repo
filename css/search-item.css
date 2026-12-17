@@ -170,3 +170,33 @@ h2 {
   font-size: 15px;
   font-family: inherit;
 }
+
+.form-input:focus {
+  outline: 2px solid #93b4f5;
+  border-color: #2563eb;
+}
+
+.form-input[readonly] {
+  background: #eef3fb;
+}
+
+.check-label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.claim-submit-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.claim-submit-btn:hover {
+  background: #1d4ed8;
+}
