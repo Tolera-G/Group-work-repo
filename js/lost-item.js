@@ -13,6 +13,7 @@ const successMessage = document.getElementById("successMessage");
 const searchHint = document.getElementById("searchHint");
 const lostItemsList = document.getElementById("lostItemsList");
 const lostItemsCount = document.getElementById("lostItemsCount");
+const clearRecoveredBtn = document.getElementById("clearRecoveredBtn");
 
 let successTimerId = null;
 
@@ -139,10 +140,50 @@ function getUrgencyClass(urgency) {
     return "urgency-normal";
 }
 
+function toggleItemStatus(itemId) {
+    items = items.map(item => {
+        if (item.id !== itemId) return item;
+        const nextStatus = item.status === "Recovered" ? "Lost" : "Recovered";
+        return { ...item, status: nextStatus };
+    });
+
+    if (!saveLostItems(items)) {
+        items = loadLostItems();
+        showError("Unable to update item status in browser storage.");
+        return;
+    }
+    displayLostItems();
+}
+
+function deleteItem(itemId) {
+    const nextItems = items.filter(item => item.id !== itemId);
+    if (!saveLostItems(nextItems)) {
+        showError("Unable to delete item from browser storage.");
+        return;
+    }
+    items = nextItems;
+    displayLostItems();
+}
+
+function clearRecoveredItems() {
+    const nextItems = items.filter(item => item.status !== "Recovered");
+    if (nextItems.length === items.length) return;
+
+    if (!saveLostItems(nextItems)) {
+        showError("Unable to clear recovered items from browser storage.");
+        return;
+    }
+    items = nextItems;
+    displayLostItems();
+}
+
 function displayLostItems() {
     lostItemsList.innerHTML = "";
     lostItemsCount.textContent =
         items.length === 1 ? "1 item reported" : `${items.length} items reported`;
+
+    const hasRecovered = items.some(item => item.status === "Recovered");
+    clearRecoveredBtn.hidden = !hasRecovered;
 
     if (items.length === 0) {
         const empty = document.createElement("p");
@@ -201,6 +242,25 @@ function displayLostItems() {
         if (item.contact) {
             card.appendChild(createDetailLine("Contact", item.contact));
         }
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const recoverBtn = document.createElement("button");
+        recoverBtn.type = "button";
+        recoverBtn.className = "card-btn btn-recover";
+        recoverBtn.textContent =
+            status === "Recovered" ? "Reopen as Lost" : "Mark as Recovered";
+        recoverBtn.addEventListener("click", () => toggleItemStatus(item.id));
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "card-btn btn-delete";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => deleteItem(item.id));
+
+        actions.append(recoverBtn, deleteBtn);
+        card.appendChild(actions);
 
         lostItemsList.appendChild(card);
     });
@@ -293,4 +353,5 @@ form.addEventListener("submit", e => {
     reader.readAsDataURL(file);
 });
 
+clearRecoveredBtn.addEventListener("click", clearRecoveredItems);
 displayLostItems();
