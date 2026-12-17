@@ -90,6 +90,38 @@
     margin-top: 7px;
 }
 
+.image-preview {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.image-preview img {
+    max-width: 240px;
+    max-height: 180px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.remove-image-btn {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.remove-image-btn:hover {
+    background-color: #e2e8f0;
+}
+
 .submit-btn {
     width: 100%;
     padding: 14px;
