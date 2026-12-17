@@ -59,6 +59,23 @@
     margin-bottom: 9px;
 }
 
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.char-count {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.char-count.near-limit {
+    color: #b45309;
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {

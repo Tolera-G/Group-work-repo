@@ -56,8 +56,20 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Item Description</label>
-                    <textarea id="description" rows="4"
+                    <label for="urgency">Urgency Level</label>
+                    <select id="urgency" required>
+                        <option value="Normal">Normal</option>
+                        <option value="High">High — Essential Item (Phone, Laptop, Books)</option>
+                        <option value="Critical">Critical — Student ID, Keys, or Wallet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="description">Item Description</label>
+                        <span id="descriptionCount" class="char-count">0 / 250</span>
+                    </div>
+                    <textarea id="description" rows="4" maxlength="250"
                         placeholder="Describe color, brand, or unique marks..."
                         required></textarea>
                 </div>
