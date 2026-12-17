@@ -52,3 +52,21 @@ form.addEventListener("submit", function (e) {
 
   message.textContent = "";
 });
+
+const claim = {
+  id: Date.now(),
+  item: document.querySelector(".item-name-input").value,
+  fullName: document.querySelector(".full-name-input").value.trim(),
+  studentId: document.querySelector(".student-id-input").value.trim(),
+  contact: contact,
+  description: document.querySelector(".description-input").value.trim(),
+  proof: document.querySelector(".proof-input").value.trim(),
+  photoName: document.querySelector(".photo-input").files[0]
+    ? document.querySelector(".photo-input").files[0].name : "",
+  status: "Pending",
+  date: new Date().toISOString().split("T")[0]
+};
+
+const claims = JSON.parse(localStorage.getItem("findit_claims") || "[]");
+claims.push(claim);
+localStorage.setItem("findit_claims", JSON.stringify(claims));
