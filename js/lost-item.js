@@ -11,6 +11,8 @@ const imagePreview = document.getElementById("imagePreview");
 const errorMessage = document.getElementById("formError");
 const successMessage = document.getElementById("successMessage");
 const searchHint = document.getElementById("searchHint");
+const lostItemsList = document.getElementById("lostItemsList");
+const lostItemsCount = document.getElementById("lostItemsCount");
 
 let successTimerId = null;
 
@@ -105,6 +107,105 @@ function renderImagePreview(file) {
 
 let items = loadLostItems();
 
+// Backfill ids, status, and urgency for any older saved records
+let migrated = false;
+items = items.map((item, idx) => {
+    if (!item || item.id === undefined || !item.status || !item.urgency) {
+        migrated = true;
+        return {
+            ...item,
+            id: item && item.id !== undefined ? item.id : Date.now() + idx,
+            status: (item && item.status) || "Lost",
+            urgency: (item && item.urgency) || "Normal"
+        };
+    }
+    return item;
+});
+if (migrated) {
+    saveLostItems(items);
+}
+
+function createDetailLine(label, value) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}: `;
+    p.append(strong, document.createTextNode(value));
+    return p;
+}
+
+function getUrgencyClass(urgency) {
+    if (urgency === "Critical") return "urgency-critical";
+    if (urgency === "High") return "urgency-high";
+    return "urgency-normal";
+}
+
+function displayLostItems() {
+    lostItemsList.innerHTML = "";
+    lostItemsCount.textContent =
+        items.length === 1 ? "1 item reported" : `${items.length} items reported`;
+
+    if (items.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No lost items have been reported yet.";
+        lostItemsList.appendChild(empty);
+        return;
+    }
+
+    const ordered = [...items].reverse();
+
+    ordered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "item-card";
+
+        const header = document.createElement("div");
+        header.className = "item-card-header";
+
+        const title = document.createElement("h3");
+        title.textContent = item.name || "Unnamed Item";
+        header.appendChild(title);
+
+        const badges = document.createElement("div");
+        badges.className = "badge-group";
+
+        const status = item.status === "Recovered" ? "Recovered" : "Lost";
+        const statusBadge = document.createElement("span");
+        statusBadge.className =
+            status === "Recovered"
+                ? "status-badge status-recovered"
+                : "status-badge status-lost";
+        statusBadge.textContent = status;
+
+        const urgency = item.urgency || "Normal";
+        const urgencyBadge = document.createElement("span");
+        urgencyBadge.className = `urgency-badge ${getUrgencyClass(urgency)}`;
+        urgencyBadge.textContent = `${urgency} Priority`;
+
+        badges.append(statusBadge, urgencyBadge);
+        card.append(header, badges);
+
+        if (item.image) {
+            const img = document.createElement("img");
+            img.src = item.image;
+            img.alt = item.name || "Lost item image";
+            card.appendChild(img);
+        }
+
+        card.append(
+            createDetailLine("Category", item.category || "Other"),
+            createDetailLine("Description", item.description || ""),
+            createDetailLine("Location", item.location || ""),
+            createDetailLine("Date Lost", item.date || "")
+        );
+
+        if (item.contact) {
+            card.appendChild(createDetailLine("Contact", item.contact));
+        }
+
+        lostItemsList.appendChild(card);
+    });
+}
+
 // Prevent selecting future dates in the date picker
 lostDateInput.max = getTodayDateString();
 updateDescriptionCounter();
@@ -180,6 +281,7 @@ form.addEventListener("submit", e => {
         form.reset();
         updateDescriptionCounter();
         clearImagePreview();
+        displayLostItems();
         showSuccess("Lost item reported successfully!");
     };
 
@@ -190,3 +292,5 @@ form.addEventListener("submit", e => {
     reader.onerror = () => showError("Image reading failed. Please try again.");
     reader.readAsDataURL(file);
 });
+
+displayLostItems();
