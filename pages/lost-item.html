@@ -84,6 +84,8 @@
                 <div class="form-group">
                     <label for="itemImage">Item Image (Optional)</label>
                     <input type="file" id="itemImage" accept="image/*">
+                    <small>Optional. Upload a JPG, PNG, or WebP image under 2 MB.</small>
+                    <div id="imagePreview" class="image-preview"></div>
                 </div>
 
                 <button type="submit" class="submit-btn">
@@ -92,7 +94,8 @@
 
             </form>
 
-            <p id="successMessage" class="success-message"></p>
+            <p id="formError" class="error-message" role="alert"></p>
+            <p id="successMessage" class="success-message" role="status" aria-live="polite"></p>
 
         </div>
     </section>
