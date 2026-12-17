@@ -81,7 +81,26 @@
   <p class="claim-intro">Tell us why this item belongs to you. Your claim will be checked before the item is returned.</p>
 
   <form class="claim-form">
+    <label class="form-label">Item name</label>
+<input type="text" class="form-input item-name-input" readonly>
+
+<label class="form-label">Full name</label>
+<input type="text" class="form-input full-name-input" required>
+
+<label class="form-label">Student ID</label>
+<input type="text" class="form-input student-id-input" required>
+
+<label class="form-label">Phone or email</label>
+<input type="text" class="form-input contact-input" required>
   </form>
+  <label class="form-label">Describe the item</label>
+<textarea class="form-input description-input" rows="3" placeholder="Color, brand, size, any marks" required></textarea>
+
+<label class="form-label">Proof of ownership</label>
+<textarea class="form-input proof-input" rows="3" placeholder="Something only the owner would know (contents, a scratch, a lock screen, a serial number)" required></textarea>
+
+<label class="form-label">Photo of proof (optional)</label>
+<input type="file" class="form-input photo-input" accept="image/*">
 
 
 
