@@ -196,7 +196,29 @@ h2 {
   font-weight: bold;
   cursor: pointer;
 }
-
 .claim-submit-btn:hover {
   background: #1d4ed8;
+}
+.claim-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+.claim-btn:hover {
+  background: #1d4ed8;
+}
+.form-message {
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+.form-message.error {
+  color: #b91c1c;
+}
+.form-message.success {
+  color: #166534;
 }
