@@ -1,6 +1,49 @@
+const STORAGE_KEY = "lostItems";
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2 MB
+
 const form = document.getElementById("lostItemForm");
-const message = document.getElementById("successMessage");
-let items = JSON.parse(localStorage.getItem("lostItems")) || [];
+const errorMessage = document.getElementById("formError");
+const successMessage = document.getElementById("successMessage");
+
+let successTimerId = null;
+
+function loadLostItems() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveLostItems(list) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+function showError(text) {
+    errorMessage.textContent = text;
+    successMessage.textContent = "";
+}
+
+function showSuccess(text) {
+    errorMessage.textContent = "";
+    successMessage.textContent = text;
+    if (successTimerId) {
+        clearTimeout(successTimerId);
+    }
+    successTimerId = setTimeout(() => {
+        successMessage.textContent = "";
+        successTimerId = null;
+    }, 4000);
+}
+
+let items = loadLostItems();
 
 form.addEventListener("submit", e => {
     e.preventDefault();
@@ -18,27 +61,31 @@ form.addEventListener("submit", e => {
     };
 
     if (Object.values(item).slice(0, 5).some(v => !v)) {
-        alert("Please complete all required fields.");
+        showError("Please complete all required fields.");
         return;
     }
 
-    if (file && (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024)) {
-        alert("Choose a valid image under 2 MB.");
+    if (file && (!file.type.startsWith("image/") || file.size > MAX_IMAGE_SIZE)) {
+        showError("Choose a valid image under 2 MB.");
         return;
     }
 
     const save = data => {
         item.image = data;
         items.push(item);
-        localStorage.setItem("lostItems", JSON.stringify(items));
+        if (!saveLostItems(items)) {
+            items.pop();
+            showError("Unable to save item. Browser storage may be full.");
+            return;
+        }
         form.reset();
-        message.textContent = "Lost item reported successfully!";
+        showSuccess("Lost item reported successfully!");
     };
 
     if (!file) return save("");
 
     const reader = new FileReader();
     reader.onload = () => save(reader.result);
-    reader.onerror = () => alert("Image upload failed.");
+    reader.onerror = () => showError("Image upload failed.");
     reader.readAsDataURL(file);
 });
