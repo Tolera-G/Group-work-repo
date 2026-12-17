@@ -2,10 +2,19 @@ const STORAGE_KEY = "lostItems";
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2 MB
 
 const form = document.getElementById("lostItemForm");
+const lostDateInput = document.getElementById("lostDate");
 const errorMessage = document.getElementById("formError");
 const successMessage = document.getElementById("successMessage");
 
 let successTimerId = null;
+
+function getTodayDateString() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
 
 function loadLostItems() {
     try {
@@ -45,23 +54,28 @@ function showSuccess(text) {
 
 let items = loadLostItems();
 
+// Prevent selecting future dates in the date picker
+lostDateInput.max = getTodayDateString();
+
 form.addEventListener("submit", e => {
     e.preventDefault();
 
-    const get = id => document.getElementById(id).value.trim();
+    const getVal = id => document.getElementById(id).value.trim();
+    const name = getVal("itemName");
+    const category = document.getElementById("category").value;
+    const description = getVal("description");
+    const location = getVal("location");
+    const date = lostDateInput.value;
+    const contact = getVal("contact");
     const file = document.getElementById("itemImage").files[0];
 
-    const item = {
-        name: get("itemName"),
-        category: get("category"),
-        description: get("description"),
-        location: get("location"),
-        date: get("lostDate"),
-        image: ""
-    };
-
-    if (Object.values(item).slice(0, 5).some(v => !v)) {
+    if (!name || !category || !description || !location || !date || !contact) {
         showError("Please complete all required fields.");
+        return;
+    }
+
+    if (date > getTodayDateString()) {
+        showError("Date lost cannot be in the future.");
         return;
     }
 
@@ -69,6 +83,16 @@ form.addEventListener("submit", e => {
         showError("Choose a valid image under 2 MB.");
         return;
     }
+
+    const item = {
+        name,
+        category,
+        description,
+        location,
+        date,
+        contact,
+        image: ""
+    };
 
     const save = data => {
         item.image = data;
