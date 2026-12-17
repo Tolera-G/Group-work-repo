@@ -53,6 +53,8 @@ form.addEventListener("submit", function (e) {
   message.textContent = "";
 });
 
+
+
 const claim = {
   id: Date.now(),
   item: document.querySelector(".item-name-input").value,
@@ -70,3 +72,9 @@ const claim = {
 const claims = JSON.parse(localStorage.getItem("findit_claims") || "[]");
 claims.push(claim);
 localStorage.setItem("findit_claims", JSON.stringify(claims));
+
+
+message.textContent = "Claim submitted. Status: Pending review.";
+message.className = "form-message success";
+form.reset();
+document.querySelector(".item-name-input").value = itemName || "";
