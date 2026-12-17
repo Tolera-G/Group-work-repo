@@ -200,3 +200,18 @@ h2 {
 .claim-submit-btn:hover {
   background: #1d4ed8;
 }
+
+.claim-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.claim-btn:hover {
+  background: #1d4ed8;
+}
