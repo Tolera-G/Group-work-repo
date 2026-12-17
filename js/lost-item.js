@@ -1,8 +1,11 @@
 const STORAGE_KEY = "lostItems";
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2 MB
+const MAX_DESCRIPTION_LENGTH = 250;
 
 const form = document.getElementById("lostItemForm");
 const lostDateInput = document.getElementById("lostDate");
+const descriptionInput = document.getElementById("description");
+const descriptionCount = document.getElementById("descriptionCount");
 const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const errorMessage = document.getElementById("formError");
@@ -72,6 +75,12 @@ function clearImagePreview() {
     imagePreview.innerHTML = "";
 }
 
+function updateDescriptionCounter() {
+    const length = descriptionInput.value.length;
+    descriptionCount.textContent = `${length} / ${MAX_DESCRIPTION_LENGTH}`;
+    descriptionCount.classList.toggle("near-limit", length >= 210);
+}
+
 function renderImagePreview(file) {
     clearImagePreview();
     if (!file) return;
@@ -98,6 +107,9 @@ let items = loadLostItems();
 
 // Prevent selecting future dates in the date picker
 lostDateInput.max = getTodayDateString();
+updateDescriptionCounter();
+
+descriptionInput.addEventListener("input", updateDescriptionCounter);
 
 imageInput.addEventListener("change", () => {
     errorMessage.textContent = "";
@@ -120,13 +132,14 @@ form.addEventListener("submit", e => {
     const getVal = id => document.getElementById(id).value.trim();
     const name = getVal("itemName");
     const category = document.getElementById("category").value;
+    const urgency = document.getElementById("urgency").value || "Normal";
     const description = getVal("description");
     const location = getVal("location");
     const date = lostDateInput.value;
     const contact = getVal("contact");
     const file = imageInput.files[0];
 
-    if (!name || !category || !description || !location || !date || !contact) {
+    if (!name || !category || !urgency || !description || !location || !date || !contact) {
         showError("Please complete all required fields.");
         return;
     }
@@ -146,6 +159,7 @@ form.addEventListener("submit", e => {
         id: Date.now(),
         name,
         category,
+        urgency,
         description,
         location,
         date,
@@ -164,6 +178,7 @@ form.addEventListener("submit", e => {
             return;
         }
         form.reset();
+        updateDescriptionCounter();
         clearImagePreview();
         showSuccess("Lost item reported successfully!");
     };
