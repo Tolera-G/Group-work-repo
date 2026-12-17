@@ -18,3 +18,5 @@ viewButtons.forEach(function (button) {
 closeButton.addEventListener("click", function () {
   detailsBox.classList.remove("show");
 });
+detailsBox.querySelector(".claim-btn").href =
+  "claim-item.html?item=" + encodeURIComponent(button.dataset.name);
