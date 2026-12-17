@@ -20,3 +20,10 @@ closeButton.addEventListener("click", function () {
 });
 detailsBox.querySelector(".claim-btn").href =
   "claim-item.html?item=" + encodeURIComponent(button.dataset.name);
+
+  const params = new URLSearchParams(window.location.search);
+const itemName = params.get("item");
+
+if (itemName) {
+  document.querySelector(".item-name-input").value = itemName;
+}
