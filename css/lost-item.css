@@ -141,11 +141,37 @@
     transform: translateY(-2px);
 }
 
-.success-message {
-    color: #15803d;
-    margin-top: 18px;
+.error-message {
+    color: #dc2626;
+    margin-top: 16px;
     text-align: center;
     font-weight: 600;
+    min-height: 1.2em;
+}
+
+.success-message {
+    color: #15803d;
+    margin-top: 8px;
+    text-align: center;
+    font-weight: 600;
+    min-height: 1.2em;
+}
+
+.search-hint {
+    margin-top: 12px;
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+}
+
+.search-hint a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.search-hint a:hover {
+    text-decoration: underline;
 }
 
 .items-section {
