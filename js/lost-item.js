@@ -7,6 +7,7 @@ const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const errorMessage = document.getElementById("formError");
 const successMessage = document.getElementById("successMessage");
+const searchHint = document.getElementById("searchHint");
 
 let successTimerId = null;
 
@@ -40,11 +41,13 @@ function saveLostItems(list) {
 function showError(text) {
     errorMessage.textContent = text;
     successMessage.textContent = "";
+    searchHint.hidden = true;
 }
 
 function showSuccess(text) {
     errorMessage.textContent = "";
     successMessage.textContent = text;
+    searchHint.hidden = false;
     if (successTimerId) {
         clearTimeout(successTimerId);
     }
@@ -140,13 +143,16 @@ form.addEventListener("submit", e => {
     }
 
     const item = {
+        id: Date.now(),
         name,
         category,
         description,
         location,
         date,
         contact,
-        image: ""
+        status: "Lost",
+        image: "",
+        createdAt: new Date().toISOString()
     };
 
     const save = data => {
