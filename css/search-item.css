@@ -215,3 +215,17 @@ h2 {
 .claim-btn:hover {
   background: #1d4ed8;
 }
+
+
+.form-message {
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+
+.form-message.error {
+  color: #b91c1c;
+}
+
+.form-message.success {
+  color: #166534;
+}
