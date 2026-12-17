@@ -27,3 +27,28 @@ const itemName = params.get("item");
 if (itemName) {
   document.querySelector(".item-name-input").value = itemName;
 }
+
+const form = document.querySelector(".claim-form");
+const message = document.querySelector(".form-message");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const contact = document.querySelector(".contact-input").value.trim();
+  const declared = document.querySelector(".declaration-input").checked;
+  const looksValid = contact.includes("@") || /^[0-9 +]{9,15}$/.test(contact);
+
+  if (!looksValid) {
+    message.textContent = "Enter a valid phone number or email.";
+    message.className = "form-message error";
+    return;
+  }
+
+  if (!declared) {
+    message.textContent = "Please confirm the declaration.";
+    message.className = "form-message error";
+    return;
+  }
+
+  message.textContent = "";
+});
