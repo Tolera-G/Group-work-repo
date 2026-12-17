@@ -3,6 +3,8 @@ const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2 MB
 
 const form = document.getElementById("lostItemForm");
 const lostDateInput = document.getElementById("lostDate");
+const imageInput = document.getElementById("itemImage");
+const imagePreview = document.getElementById("imagePreview");
 const errorMessage = document.getElementById("formError");
 const successMessage = document.getElementById("successMessage");
 
@@ -52,10 +54,62 @@ function showSuccess(text) {
     }, 4000);
 }
 
+function validateImageFile(file) {
+    if (!file) return "";
+    if (!file.type.startsWith("image/")) {
+        return "Please choose a valid image file (JPG, PNG, or WebP).";
+    }
+    if (file.size > MAX_IMAGE_SIZE) {
+        return "Image size must be under 2 MB.";
+    }
+    return "";
+}
+
+function clearImagePreview() {
+    imagePreview.innerHTML = "";
+}
+
+function renderImagePreview(file) {
+    clearImagePreview();
+    if (!file) return;
+
+    const previewImg = document.createElement("img");
+    const objectUrl = URL.createObjectURL(file);
+    previewImg.src = objectUrl;
+    previewImg.alt = "Selected lost item preview";
+    previewImg.onload = () => URL.revokeObjectURL(objectUrl);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-image-btn";
+    removeBtn.textContent = "Remove image";
+    removeBtn.addEventListener("click", () => {
+        imageInput.value = "";
+        clearImagePreview();
+    });
+
+    imagePreview.append(previewImg, removeBtn);
+}
+
 let items = loadLostItems();
 
 // Prevent selecting future dates in the date picker
 lostDateInput.max = getTodayDateString();
+
+imageInput.addEventListener("change", () => {
+    errorMessage.textContent = "";
+    const file = imageInput.files[0];
+    const imageError = validateImageFile(file);
+
+    if (imageError) {
+        showError(imageError);
+        imageInput.value = "";
+        clearImagePreview();
+        return;
+    }
+
+    renderImagePreview(file);
+});
 
 form.addEventListener("submit", e => {
     e.preventDefault();
@@ -67,7 +121,7 @@ form.addEventListener("submit", e => {
     const location = getVal("location");
     const date = lostDateInput.value;
     const contact = getVal("contact");
-    const file = document.getElementById("itemImage").files[0];
+    const file = imageInput.files[0];
 
     if (!name || !category || !description || !location || !date || !contact) {
         showError("Please complete all required fields.");
@@ -79,8 +133,9 @@ form.addEventListener("submit", e => {
         return;
     }
 
-    if (file && (!file.type.startsWith("image/") || file.size > MAX_IMAGE_SIZE)) {
-        showError("Choose a valid image under 2 MB.");
+    const imageError = validateImageFile(file);
+    if (imageError) {
+        showError(imageError);
         return;
     }
 
@@ -99,10 +154,11 @@ form.addEventListener("submit", e => {
         items.push(item);
         if (!saveLostItems(items)) {
             items.pop();
-            showError("Unable to save item. Browser storage may be full.");
+            showError("Unable to save item. Browser storage may be full—try a smaller image.");
             return;
         }
         form.reset();
+        clearImagePreview();
         showSuccess("Lost item reported successfully!");
     };
 
@@ -110,6 +166,6 @@ form.addEventListener("submit", e => {
 
     const reader = new FileReader();
     reader.onload = () => save(reader.result);
-    reader.onerror = () => showError("Image upload failed.");
+    reader.onerror = () => showError("Image reading failed. Please try again.");
     reader.readAsDataURL(file);
 });
