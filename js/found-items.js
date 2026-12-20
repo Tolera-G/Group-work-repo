@@ -4,6 +4,13 @@ const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const message = document.getElementById("successMessage");
 
+// Check whether the student is logged in
+const isLoggedIn = localStorage.getItem("loggedIn");
+
+if (isLoggedIn !== "true") {
+    window.location.href = "login.html";
+}
+
 // Load previously saved found items
 let items = JSON.parse(localStorage.getItem("foundItems")) || [];
 
@@ -94,9 +101,3 @@ form.addEventListener("submit", function (e) {
 
     reader.readAsDataURL(file);
 });
-.navbar .container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    
-}
