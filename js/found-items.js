@@ -94,3 +94,9 @@ form.addEventListener("submit", function (e) {
 
     reader.readAsDataURL(file);
 });
+.navbar .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    
+}
