@@ -4,9 +4,9 @@ const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const message = document.getElementById("successMessage");
 
-const isLoggedIn = localStorage.getItem("loggedIn");
+const currentUser = localStorage.getItem("currentUser");
 
-if (isLoggedIn !== "true") {
+if (!currentUser) {
     localStorage.setItem("redirectAfterLogin", "found-items.html");
     window.location.href = "login.html";
 }

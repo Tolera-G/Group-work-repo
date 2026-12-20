@@ -51,7 +51,14 @@ if (registerForm) {
         showMessage("Account created! Redirecting to login...", "success");
 
         setTimeout(function () {
-            window.location.href = "login.html";
+            const redirectPage = localStorage.getItem("redirectAfterLogin");
+
+if (redirectPage) {
+    localStorage.removeItem("redirectAfterLogin");
+    window.location.href = redirectPage;
+} else {
+    window.location.href = "../index.html";
+}
         }, 1500);
     });
 }
@@ -89,7 +96,7 @@ if (loginForm) {
         showMessage("Login successful! Redirecting...", "success");
 
         setTimeout(function () {
-            window.location.href = "../index.html";
+            window.location.href = "../pages/found-items.html";
         }, 1000);
     });
 }
