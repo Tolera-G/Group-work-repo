@@ -4,10 +4,10 @@ const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const message = document.getElementById("successMessage");
 
-// Check whether the student is logged in
 const isLoggedIn = localStorage.getItem("loggedIn");
 
 if (isLoggedIn !== "true") {
+    localStorage.setItem("redirectAfterLogin", "found-items.html");
     window.location.href = "login.html";
 }
 
