@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Report a lost item on campus using FindIt Campus.">
     <title>Report Lost Item | FindIt Campus</title>
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/lost-item.css">
+
+    <script src="../js/lost-item.js" defer></script>
 </head>
 <body>
 
@@ -16,128 +21,133 @@
         </div>
     </nav>
 
-    <section class="lost-hero">
-        <div class="container">
-            <h1>Report a Lost Item</h1>
-            <p>
-                Lost something on campus? Report your item here
-                and help others identify and return it.
-            </p>
-        </div>
-    </section>
+    <main id="lostItemPage" hidden>
 
-    <section class="report-section">
-        <div class="report-container">
+        <section class="lost-item-section">
 
-            <h2>Lost Item Information</h2>
-            <p class="form-description">
-                Please fill in the details of the item you lost.
-            </p>
-
-            <form id="lostItemForm" novalidate>
-
-                <div class="form-group">
-                    <label for="itemName">Item Name</label>
-                    <input type="text" id="itemName"
-                        placeholder="e.g. Black Laptop Backpack" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="category">Item Category</label>
-                    <select id="category" required>
-                        <option value="">Choose a category</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Books and Documents">Books and Documents</option>
-                        <option value="Bags">Bags</option>
-                        <option value="Clothing">Clothing</option>
-                        <option value="Accessories">Accessories</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="urgency">Urgency Level</label>
-                    <select id="urgency" required>
-                        <option value="Normal">Normal</option>
-                        <option value="High">High — Essential Item (Phone, Laptop, Books)</option>
-                        <option value="Critical">Critical — Student ID, Keys, or Wallet</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <div class="label-row">
-                        <label for="description">Item Description</label>
-                        <span id="descriptionCount" class="char-count">0 / 250</span>
-                    </div>
-                    <textarea id="description" rows="4" maxlength="250"
-                        placeholder="Describe color, brand, or unique marks..."
-                        required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="location">Location Lost</label>
-                    <input type="text" id="location"
-                        placeholder="Where did you lose it? (e.g. Main Library)"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="lostDate">Date Lost</label>
-                    <input type="date" id="lostDate" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="contact">Contact Information</label>
-                    <input type="text" id="contact"
-                        placeholder="Email or phone number so finders can reach you"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="itemImage">Item Image (Optional)</label>
-                    <input type="file" id="itemImage" accept="image/*">
-                    <small>Optional. Upload a JPG, PNG, or WebP image under 2 MB.</small>
-                    <div id="imagePreview" class="image-preview"></div>
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    Submit Lost Item
-                </button>
-
-            </form>
-
-            <p id="formError" class="error-message" role="alert"></p>
-            <p id="successMessage" class="success-message" role="status" aria-live="polite"></p>
-            <p id="searchHint" class="search-hint" hidden>
-                Want to check if someone already found it?
-                <a href="search-item.html">Browse reported items</a>
-            </p>
-
-        </div>
-    </section>
-
-    <section class="items-section" id="reportedLostItems">
-        <div class="items-wrapper">
-            <div class="items-header">
-                <div>
-                    <h2>Recently Reported Lost Items</h2>
-                    <p id="lostItemsCount" class="items-count">0 items reported</p>
-                </div>
-                <button type="button" id="clearRecoveredBtn" class="clear-recovered-btn" hidden>
-                    Clear Recovered Items
-                </button>
+            <div class="page-heading">
+                <h1>Report a Lost Item</h1>
+                <p>
+                    Lost something on campus? Submit a report with the item's
+                    details and location to help others identify and return it.
+                </p>
             </div>
 
-            <div id="lostItemsList" class="items-grid">
-                <p class="empty-state">No lost items have been reported yet.</p>
-            </div>
-        </div>
-    </section>
+            <div class="lost-item-container">
 
-    <footer class="lost-footer">
+                <div class="form-card">
+
+                    <h2>Lost Item Information</h2>
+
+                    <p>Please fill in the details of the item you lost.</p>
+
+                    <form id="lostItemForm">
+
+                        <div class="form-group">
+                            <label for="itemName">Item Name</label>
+                            <input
+                                type="text"
+                                id="itemName"
+                                name="itemName"
+                                placeholder="e.g. Student ID Card"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category" required>
+                                <option value="">Choose a category</option>
+                                <option value="ID Card">ID Card</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Documents">Documents</option>
+                                <option value="Books and Stationery">Books and Stationery</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Personal Items">Personal Items</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Item Description</label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="4"
+                                maxlength="250"
+                                placeholder="Describe the item's color, appearance, or identifying details"
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Where Did You Lose It?</label>
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="Enter the campus location"
+                                maxlength="150"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateLost">Date Lost</label>
+                            <input
+                                type="date"
+                                id="dateLost"
+                                name="dateLost"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact">Contact Information</label>
+                            <input
+                                type="text"
+                                id="contact"
+                                name="contact"
+                                placeholder="Enter your phone number or email"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemImage">Item Image (Optional)</label>
+                            <input
+                                type="file"
+                                id="itemImage"
+                                name="itemImage"
+                                accept="image/*">
+
+                            <small>Maximum image size: 2 MB.</small>
+
+                            <div id="imagePreview"></div>
+
+                            <button
+                                type="button"
+                                id="removeImage"
+                                hidden>
+                                Remove Image
+                            </button>
+                        </div>
+
+                        <p id="formMessage" role="status" aria-live="polite"></p>
+
+                        <button type="submit" class="submit-btn">
+                            Submit Lost Item Report
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
         <p>&copy; 2026 FindIt Campus. All rights reserved.</p>
     </footer>
 
-    <script src="../js/lost-item.js"></script>
 </body>
 </html>

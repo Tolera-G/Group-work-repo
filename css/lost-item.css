@@ -1,397 +1,165 @@
-/* Lost Item Reporting Page */
 
-.lost-hero {
-    background-color: #f1f5f9;
-    padding: 65px 20px;
+/* Lost Item Page */
+
+.lost-item-section {
+    min-height: 100vh;
+    background: #ffffff;
+    padding-bottom: 50px;
+}
+
+/* Page Heading */
+
+.lost-item-section .page-heading {
+    background: #f1f5f9;
     text-align: center;
+    padding: 55px 20px 65px;
 }
 
-.lost-hero h1 {
-    color: #172554;
+.lost-item-section .page-heading h1 {
+    color: #102d63;
     font-size: 36px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
-.lost-hero p {
-    color: #475569;
+.lost-item-section .page-heading p {
+    color: #536985;
     font-size: 16px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
-.back-link {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
-}
+/* Form Container */
 
-.report-section {
-    padding: 60px 20px;
-    background-color: #ffffff;
-}
-
-.report-container {
+.lost-item-container {
     max-width: 700px;
-    margin: auto;
-    padding: 35px;
-    border: 1px solid #dbeafe;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.08);
+    margin: 60px auto 0;
+    padding: 0 15px;
 }
 
-.report-container h2 {
-    color: #172554;
+/* Form Card */
+
+.lost-item-container .form-card {
+    background: #ffffff;
+    border: 1px solid #d6e4ff;
+    border-radius: 13px;
+    padding: 36px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* Form Groups */
+
+#lostItemForm .form-group {
+    margin-bottom: 25px;
+}
+
+#lostItemForm label {
+    display: block;
+    color: #102d63;
+    font-weight: 600;
+    font-size: 15px;
     margin-bottom: 12px;
 }
 
-.form-description {
-    color: #64748b;
-    margin-bottom: 30px;
-}
-
-.form-group {
-    margin-bottom: 22px;
-}
-
-.form-group label {
-    display: block;
-    color: #172554;
-    font-weight: 600;
-    margin-bottom: 9px;
-}
-
-.label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-}
-
-.char-count {
-    font-size: 13px;
-    color: #64748b;
-    font-weight: 600;
-}
-
-.char-count.near-limit {
-    color: #b45309;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
+#lostItemForm input,
+#lostItemForm select,
+#lostItemForm textarea {
     width: 100%;
     padding: 13px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     font-size: 15px;
-    font-family: Arial, sans-serif;
+    font-family: inherit;
+    color: #243b5a;
+    background: #ffffff;
+    box-sizing: border-box;
     outline: none;
-    background-color: #ffffff;
 }
 
-.form-group textarea {
+#lostItemForm input:focus,
+#lostItemForm select:focus,
+#lostItemForm textarea:focus {
+    border-color: #6699ee;
+    box-shadow: 0 0 0 2px rgba(102, 153, 238, 0.12);
+}
+
+#lostItemForm textarea {
     resize: vertical;
+    min-height: 110px;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
-
-.form-group small {
+#lostItemForm small {
     display: block;
+    margin-top: 8px;
     color: #64748b;
-    margin-top: 7px;
 }
 
-.image-preview {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+/* Image Preview */
+
+#imagePreview {
+    margin-top: 15px;
 }
 
-.image-preview img {
-    max-width: 240px;
-    max-height: 180px;
-    width: 100%;
-    object-fit: cover;
+#imagePreview img {
+    max-width: 180px;
     border-radius: 8px;
-    border: 1px solid #cbd5e1;
+    display: block;
 }
 
-.remove-image-btn {
-    background-color: #f1f5f9;
-    color: #334155;
-    border: 1px solid #cbd5e1;
+/* Remove Image Button */
+
+#removeImage {
+    margin-top: 10px;
+    padding: 9px 15px;
+    border: none;
     border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 600;
+    background: #dc3545;
+    color: white;
     cursor: pointer;
 }
 
-.remove-image-btn:hover {
-    background-color: #e2e8f0;
-}
+/* Submit Button */
 
-.submit-btn {
+#lostItemForm .submit-btn {
     width: 100%;
-    padding: 14px;
-    background-color: #2563eb;
-    color: #ffffff;
+    padding: 15px;
+    background: #123d7a;
+    color: white;
     border: none;
     border-radius: 7px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s ease,
-                transform 0.3s ease;
+    transition: background 0.3s;
 }
 
-.submit-btn:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
+#lostItemForm .submit-btn:hover {
+    background: #0b2c5c;
 }
 
-.error-message {
-    color: #dc2626;
-    margin-top: 16px;
+/* Form Message */
+
+#formMessage {
+    margin-bottom: 15px;
+}
+
+/* Footer */
+
+.page-footer {
     text-align: center;
-    font-weight: 600;
-    min-height: 1.2em;
-}
-
-.success-message {
-    color: #15803d;
-    margin-top: 8px;
-    text-align: center;
-    font-weight: 600;
-    min-height: 1.2em;
-}
-
-.search-hint {
-    margin-top: 12px;
-    text-align: center;
-    color: #475569;
-    font-size: 14px;
-}
-
-.search-hint a {
-    color: #2563eb;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.search-hint a:hover {
-    text-decoration: underline;
-}
-
-.items-section {
-    background-color: #f8fafc;
-    padding: 55px 20px;
-}
-
-.items-wrapper {
-    max-width: 1100px;
-    margin: auto;
-}
-
-.items-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 26px;
-}
-
-.items-header h2 {
-    color: #172554;
-    margin-bottom: 4px;
-}
-
-.items-count {
-    color: #64748b;
-    font-size: 14px;
-}
-
-.items-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
-}
-
-.item-card {
-    background-color: #ffffff;
-    border: 1px solid #dbeafe;
-    border-radius: 10px;
     padding: 20px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
 }
 
-.item-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
-}
-
-.item-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.item-card h3 {
-    color: #172554;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.badge-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-}
-
-.status-badge,
-.urgency-badge {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    white-space: nowrap;
-}
-
-.status-lost {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-.status-recovered {
-    background-color: #dcfce7;
-    color: #166534;
-}
-
-.urgency-normal {
-    background-color: #e0f2fe;
-    color: #075985;
-}
-
-.urgency-high {
-    background-color: #ffedd5;
-    color: #9a3412;
-}
-
-.urgency-critical {
-    background-color: #fee2e2;
-    color: #b91c1c;
-}
-
-.item-card p {
-    color: #475569;
-    margin-bottom: 9px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.item-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 7px;
-    margin-bottom: 14px;
-}
-
-.empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: #64748b;
-    padding: 30px 15px;
-    background-color: #ffffff;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-}
-
-.clear-recovered-btn {
-    background-color: #ffffff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
-    border-radius: 7px;
-    padding: 9px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clear-recovered-btn:hover {
-    background-color: #eff6ff;
-}
-
-.item-actions {
-    margin-top: auto;
-    padding-top: 12px;
-    display: flex;
-    gap: 8px;
-}
-
-.card-btn {
-    flex: 1;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: background-color 0.2s ease;
-}
-
-.btn-recover {
-    background-color: #eff6ff;
-    color: #1d4ed8;
-    border-color: #bfdbfe;
-}
-
-.btn-recover:hover {
-    background-color: #dbeafe;
-}
-
-.btn-delete {
-    background-color: #fef2f2;
-    color: #dc2626;
-    border-color: #fecaca;
-}
-
-.btn-delete:hover {
-    background-color: #fee2e2;
-}
-
-.lost-footer {
-    background-color: #172554;
-    color: #ffffff;
-    padding: 22px;
-    text-align: center;
-}
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
-    .lost-hero h1 {
-        font-size: 28px;
+    .lost-item-section .page-heading h1 {
+        font-size: 27px;
     }
 
-    .report-container {
+    .lost-item-container {
+        margin-top: 30px;
+    }
+
+    .lost-item-container .form-card {
         padding: 22px;
-    }
-
-    .report-section {
-        padding: 35px 15px;
     }
 }
