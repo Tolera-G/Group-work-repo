@@ -122,5 +122,17 @@ document.querySelector(".item-name-input").value = itemName || "";
   form.addEventListener('reset', () => {
     clearPhoto();
     setTimeout(updateCount);
+  form.addEventListener('submit', (event) => {
+    if (proof.value.trim().length >= 20) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    message.textContent = 'Proof must be at least 20 characters.';
+    message.className = 'form-message error';
+    proof.focus();
+  }, true);
+
+    
+
   });
 })();
