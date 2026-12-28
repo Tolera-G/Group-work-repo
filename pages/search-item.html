@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/search-item.css">
   <script src="../js/search-item.js" defer></script>
-  <script src="../js/proof.js" defer></script>
 </head>
 <body>
 
@@ -74,56 +73,56 @@
   <p><strong>Description:</strong> <span class="details-description"></span></p>
   <p><strong>Contact:</strong> <span class="details-contact"></span></p>
   <p><strong>Status:</strong> <span class="details-status"></span></p>
-  <button class="close-btn">Close</button>
+  <button type="button" class="claim-btn">Claim This Item</button>
+  <button type="button" class="close-btn">Close</button>
 </div>
  <h2>Submit an Ownership Claim</h2>
   <p class="claim-intro">Tell us why this item belongs to you. Your claim will be checked before the item is returned.</p>
 
-  <form class="claim-form">
+  <form class="claim-form" novalidate>
     <label class="form-label">Item name</label>
-<input type="text" class="form-input item-name-input" readonly>
-<label class="form-label">Full name</label>
-<input type="text" class="form-input full-name-input" required>
-<label class="form-label">Student ID</label>
-<input type="text" class="form-input student-id-input" required>
-<label class="form-label">Phone or email</label>
-<input type="text" class="form-input contact-input" required>
+    <input type="text" class="form-input item-name-input" readonly>
+
+    <label class="form-label">Full name</label>
+    <input type="text" class="form-input full-name-input" required>
+
+    <label class="form-label">Student ID</label>
+    <input type="text" class="form-input student-id-input" required>
+
+    <label class="form-label">Phone or email</label>
+    <input type="text" class="form-input contact-input" required>
+
+    <label class="form-label">Describe the item</label>
+    <textarea class="form-input description-input" rows="3" placeholder="Color, brand, size, any marks" required></textarea>
+
+    <div class="proof-section">
+      <h3>Proof of Ownership</h3>
+    
+      <label class="form-label">Type of proof</label>
+      <select class="form-input proof-type">
+        <option>Unique mark or scratch</option>
+        <option>Contents inside the item</option>
+        <option>Serial number or IMEI</option>
+        <option>Receipt or photo</option>
+      </select>
+    
+      <label class="form-label">Explain your proof</label>
+      <textarea class="form-input proof-input" rows="3" maxlength="300" placeholder="Something only the owner would know" required></textarea>
+      <p class="proof-count">0 / 300 (at least 20)</p>
+    
+      <label class="form-label">Photo of proof (optional)</label>
+      <input type="file" class="form-input photo-input" accept="image/*">
+      <img class="proof-preview" alt="Proof photo preview" hidden>
+      <button type="button" class="remove-photo-btn" hidden>Remove Photo</button>
+    </div>
+
+    <label class="check-label">
+      <input type="checkbox" class="declaration-input">
+      I confirm this item belongs to me and my information is true.
+    </label>
+
+    <p class="form-message"></p>
+    <button type="submit" class="claim-submit-btn">Submit Claim</button>
   </form>
-  <label class="form-label">Describe the item</label>
-<textarea class="form-input description-input" rows="3" placeholder="Color, brand, size, any marks" required></textarea>
-
-<label class="form-label">Proof of ownership</label>
-<textarea class="form-input proof-input" rows="3" placeholder="Something only the owner would know (contents, a scratch, a lock screen, a serial number)" required></textarea>
-
-<label class="form-label">Photo of proof (optional)</label>
-<input type="file" class="form-input photo-input" accept="image/*">
-<label class="check-label">
-  <input type="checkbox" class="declaration-input">
-  I confirm this item belongs to me and my information is true.
-</label>
-<p class="form-message"></p>
-<button type="submit" class="claim-submit-btn">Submit Claim</button>
-<a href="claim-item.html" class="claim-btn">Claim This Item</a>
-
-<div class="proof-section">
-  <h3>Proof of Ownership</h3>
-
-  <label class="form-label">Type of proof</label>
-  <select class="form-input proof-type">
-    <option>Unique mark or scratch</option>
-    <option>Contents inside the item</option>
-    <option>Serial number or IMEI</option>
-    <option>Receipt or photo</option>
-  </select>
-
-  <label class="form-label">Explain your proof</label>
-  <textarea class="form-input proof-input" rows="3" maxlength="300" placeholder="Something only the owner would know" required></textarea>
-  <p class="proof-count">0 / 300 (at least 20)</p>
-
-  <label class="form-label">Photo of proof (optional)</label>
-  <input type="file" class="form-input photo-input" accept="image/*">
-  <img class="proof-preview" alt="Proof photo preview" hidden>
-  <button type="button" class="remove-photo-btn" hidden>Remove Photo</button>
-</div>
 </body>
 </html>
