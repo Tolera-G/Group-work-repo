@@ -4,6 +4,13 @@ const imageInput = document.getElementById("itemImage");
 const imagePreview = document.getElementById("imagePreview");
 const message = document.getElementById("successMessage");
 
+const currentUser = localStorage.getItem("currentUser");
+
+if (!currentUser) {
+    localStorage.setItem("redirectAfterLogin", "found-items.html");
+    window.location.href = "login.html";
+}
+
 // Load previously saved found items
 let items = JSON.parse(localStorage.getItem("foundItems")) || [];
 

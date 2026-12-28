@@ -46,6 +46,15 @@ a {
     border-bottom: 1px solid #e2e8f0;
 }
 
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
 .logo {
     font-size: 24px;
     font-weight: bold;
