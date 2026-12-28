@@ -222,3 +222,32 @@ h2 {
 .form-message.success {
   color: #166534;
 }
+.proof-section {
+  border: 1px dashed #93b4f5;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.proof-count {
+  font-size: 13px;
+  color: #4b5671;
+  margin: -10px 0 16px;
+}
+.proof-preview {
+  display: block;
+  max-width: 200px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.remove-photo-btn {
+  background: #fff;
+  color: #b91c1c;
+  border: 1px solid #b91c1c;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.proof-preview[hidden],
+.remove-photo-btn[hidden] {
+  display: none;
+}
