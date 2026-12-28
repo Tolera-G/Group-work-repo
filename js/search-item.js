@@ -78,3 +78,61 @@ message.textContent = "Claim submitted. Status: Pending review.";
 message.className = "form-message success";
 form.reset();
 document.querySelector(".item-name-input").value = itemName || "";
+
+(() => {
+  const form = document.querySelector('.claim-form');
+  const proof = form.querySelector('.proof-input');
+  const count = form.querySelector('.proof-count');
+  const photo = form.querySelector('.photo-input');
+  const preview = form.querySelector('.proof-preview');
+  const removeBtn = form.querySelector('.remove-photo-btn');
+  const message = form.querySelector('.form-message');
+
+  function updateCount() {
+    count.textContent = `${proof.value.length} / 300 (at least 20)`;
+  }
+
+  function clearPhoto() {
+    photo.value = '';
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    removeBtn.hidden = true;
+  }
+
+  proof.addEventListener('input', updateCount);
+  removeBtn.addEventListener('click', clearPhoto);
+
+  photo.addEventListener('change', () => {
+    const file = photo.files[0];
+    if (!file) return clearPhoto();
+
+    if (!file.type.startsWith('image/') || file.size > 2 * 1024 * 1024) {
+      clearPhoto();
+      message.textContent = 'Choose an image smaller than 2 MB.';
+      message.className = 'form-message error';
+      return;
+    }
+
+    message.textContent = '';
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    removeBtn.hidden = false;
+  });
+
+  form.addEventListener('reset', () => {
+    clearPhoto();
+    setTimeout(updateCount);
+  form.addEventListener('submit', (event) => {
+    if (proof.value.trim().length >= 20) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    message.textContent = 'Proof must be at least 20 characters.';
+    message.className = 'form-message error';
+    proof.focus();
+  }, true);
+
+    
+
+  });
+})();

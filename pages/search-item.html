@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/search-item.css">
   <script src="../js/search-item.js" defer></script>
+  <script src="../js/proof.js" defer></script>
 </head>
 <body>
 
@@ -103,5 +104,26 @@
 <p class="form-message"></p>
 <button type="submit" class="claim-submit-btn">Submit Claim</button>
 <a href="claim-item.html" class="claim-btn">Claim This Item</a>
+
+<div class="proof-section">
+  <h3>Proof of Ownership</h3>
+
+  <label class="form-label">Type of proof</label>
+  <select class="form-input proof-type">
+    <option>Unique mark or scratch</option>
+    <option>Contents inside the item</option>
+    <option>Serial number or IMEI</option>
+    <option>Receipt or photo</option>
+  </select>
+
+  <label class="form-label">Explain your proof</label>
+  <textarea class="form-input proof-input" rows="3" maxlength="300" placeholder="Something only the owner would know" required></textarea>
+  <p class="proof-count">0 / 300 (at least 20)</p>
+
+  <label class="form-label">Photo of proof (optional)</label>
+  <input type="file" class="form-input photo-input" accept="image/*">
+  <img class="proof-preview" alt="Proof photo preview" hidden>
+  <button type="button" class="remove-photo-btn" hidden>Remove Photo</button>
+</div>
 </body>
 </html>
